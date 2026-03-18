@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-electric-blue: var(--electric-blue);
+  --color-neon-green: var(--neon-green);
+  --color-dark-bg: var(--bg-color);
+  --color-card-bg: var(--card-bg);
+  --color-text-main: var(--text-color);
+  --color-text-muted: var(--text-muted);
+}
+
+:root {
+  --electric-blue: #00f2ff;
+  --neon-green: #39ff14;
+  --bg-color: #0a0a0a;
+  --card-bg: #161616;
+  --text-color: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+.light {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-color: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --electric-blue: #0ea5e9;
+  --neon-green: #10b981;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-dark-bg text-text-main font-sans antialiased transition-colors duration-300;
+  }
+
+  ::selection {
+    @apply bg-electric-blue/30 text-electric-blue;
+  }
+}
+
+.glass-card {
+  @apply bg-card-bg/50 backdrop-blur-md border border-white/10 rounded-2xl;
+}
+
+.light .glass-card {
+  @apply bg-white/80 border-slate-200 shadow-sm;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-electric-blue to-neon-green;
+}
+
+.bg-grid-pattern {
+  background-image: radial-gradient(circle at 2px 2px, var(--border-color) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
